@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字体转换器演示</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+        .font-preview {
+            font-size: 24px;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>字体转换器演示</h1>
+    
+    <div class="demo-section">
+        <h2>功能演示</h2>
+        <p>这个演示页面展示了字体转换器的基本功能。由于需要实际的字体文件才能进行转换，这里主要展示界面和交互。</p>
+        
+        <h3>支持的格式</h3>
+        <ul>
+            <li><strong>TTF</strong> - TrueType 字体</li>
+            <li><strong>OTF</strong> - OpenType 字体</li>
+            <li><strong>WOFF</strong> - Web Open Font Format</li>
+            <li><strong>WOFF2</strong> - Web Open Font Format 2.0</li>
+            <li><strong>EOT</strong> - Embedded OpenType (仅兼容旧版IE)</li>
+        </ul>
+    </div>
+    
+    <div class="demo-section">
+        <h2>CSS 生成演示</h2>
+        <p>以下是生成的 @font-face CSS 代码示例：</p>
+        
+        <div class="code">
+@font-face {
+  font-family: 'DemoFont';
+  src: url('DemoFont.woff2') format('woff2'),
+       url('DemoFont.woff') format('woff'),
+       url('DemoFont.ttf') format('truetype'),
+       url('DemoFont.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+        </div>
+        
+        <p>使用示例：</p>
+        <div class="font-preview" style="font-family: 'DemoFont', sans-serif;">
+            这是使用自定义字体的文本示例
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>转换流程</h2>
+        <ol>
+            <li>选择或拖拽字体文件到页面</li>
+            <li>选择目标格式（推荐 WOFF2）</li>
+            <li>点击"开始转换"</li>
+            <li>等待转换完成</li>
+            <li>下载转换后的文件</li>
+            <li>生成并复制 CSS 代码</li>
+        </ol>
+    </div>
+    
+    <div class="demo-section">
+        <h2>技术特性</h2>
+        <ul>
+            <li>✅ 纯前端实现，无需服务器</li>
+            <li>✅ 本地处理，保护隐私</li>
+            <li>✅ 批量转换支持</li>
+            <li>✅ 实时进度显示</li>
+            <li>✅ ZIP 打包下载</li>
+            <li>✅ 响应式设计</li>
+            <li>✅ 错误处理和重试</li>
+        </ul>
+    </div>
+    
+    <div class="demo-section">
+        <h2>浏览器兼容性</h2>
+        <div class="status success">
+            <strong>支持的浏览器：</strong> Chrome 60+, Firefox 55+, Safari 12+, Edge 79+
+        </div>
+        <div class="status error">
+            <strong>限制：</strong> 不支持可变字体、CFF2 字体和损坏的字体文件
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>开始使用</h2>
+        <p>要使用完整的字体转换功能，请访问主页面：</p>
+        <a href="index.html" class="button">打开字体转换器</a>
+    </div>
+    
+    <footer style="margin-top: 50px; text-align: center; color: #6c757d;">
+        <p>© 2024 字体格式转换器 - 本地处理，保护您的隐私</p>
+    </footer>
+</body>
+</html>
+

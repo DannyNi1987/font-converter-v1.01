@@ -1,0 +1,502 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #4A4A4A;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 0;
+}
+
+header h1 {
+    color: #1F2D40;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 主要内容区域 */
+main {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 文件导入区域 */
+.file-import {
+    padding: 40px 30px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.drop-zone {
+    border: 3px dashed #dee2e6;
+    border-radius: 12px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: #007bff;
+    background: #e3f2fd;
+}
+
+.drop-zone-content {
+    pointer-events: none;
+}
+
+/* 确保拖拽区域能够接收拖拽事件 */
+.drop-zone * {
+    pointer-events: none;
+}
+
+.drop-zone {
+    pointer-events: auto;
+    position: relative;
+}
+
+/* 添加一个透明的覆盖层来确保拖拽事件被捕获 */
+.drop-zone::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.drop-zone.dragover::before {
+    pointer-events: auto;
+}
+
+.upload-icon {
+    width: 64px;
+    height: 64px;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.drop-zone h3 {
+    color: #1F2D40;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.drop-zone p {
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.supported-formats {
+    font-size: 0.9rem;
+    color: #868e96;
+    margin-top: 15px;
+}
+
+/* 转换设置 */
+.conversion-settings {
+    padding: 30px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.format-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.format-selector label {
+    font-weight: 600;
+    color: #1F2D40;
+}
+
+.format-selector select {
+    padding: 10px 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.format-selector select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #28a745;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #1e7e34;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #6c757d;
+    border: 2px solid #dee2e6;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* 文件列表 */
+.file-list-section {
+    padding: 30px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.file-list-section h3 {
+    color: #1F2D40;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.progress-bar {
+    background: #e9ecef;
+    border-radius: 10px;
+    height: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1F2D40;
+}
+
+.file-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.file-item:hover {
+    background: #e9ecef;
+}
+
+.file-item.success {
+    border-color: #28a745;
+    background: #d4edda;
+}
+
+.file-item.error {
+    border-color: #dc3545;
+    background: #f8d7da;
+}
+
+.file-item.processing {
+    border-color: #007bff;
+    background: #d1ecf1;
+}
+
+.file-info {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.file-name {
+    font-weight: 600;
+    color: #1F2D40;
+    margin-bottom: 5px;
+}
+
+.file-details {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.file-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.status-icon.pending {
+    background: #ffc107;
+}
+
+.status-icon.processing {
+    background: #007bff;
+    animation: pulse 1.5s infinite;
+}
+
+.status-icon.success {
+    background: #28a745;
+}
+
+.status-icon.error {
+    background: #dc3545;
+}
+
+.status-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* CSS 输出区域 */
+.css-output-section {
+    padding: 30px;
+}
+
+.css-output-section h3 {
+    color: #1F2D40;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.css-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.css-controls label {
+    font-weight: 600;
+    color: #1F2D40;
+}
+
+.css-controls input {
+    padding: 8px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 1rem;
+    flex: 1;
+    min-width: 200px;
+}
+
+.css-controls input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+#cssOutput {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    resize: vertical;
+    background: #f8f9fa;
+}
+
+#cssOutput:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Toast 提示 */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    max-width: 400px;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: #28a745;
+}
+
+.toast.error {
+    background: #dc3545;
+}
+
+.toast.info {
+    background: #007bff;
+}
+
+/* 动画 */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .conversion-settings {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-buttons {
+        justify-content: center;
+    }
+    
+    .css-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .css-controls input {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .file-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .file-actions {
+        justify-content: center;
+    }
+}
+

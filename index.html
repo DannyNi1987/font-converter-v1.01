@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字体格式转换器 - 本地转换，保护隐私</title>
+    <meta name="description" content="在浏览器中本地转换字体格式，支持TTF、OTF、WOFF、WOFF2、EOT格式互转，无需上传文件到服务器">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body ondragover="event.preventDefault(); event.stopPropagation(); return false;" ondrop="event.preventDefault(); event.stopPropagation(); return false;">
+    <div class="container">
+        <header>
+            <h1>字体格式转换器</h1>
+            <p class="subtitle">本地转换，保护隐私 - 所有处理在浏览器中完成，文件不会上传到服务器</p>
+        </header>
+
+        <main>
+            <!-- 文件导入区域 -->
+            <section class="file-import">
+                <div class="drop-zone" id="dropZone" ondragover="event.preventDefault(); event.stopPropagation(); return false;" ondrop="event.preventDefault(); event.stopPropagation(); return false;">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <h3>拖拽字体文件到这里</h3>
+                        <p>或点击选择文件</p>
+                        <p class="supported-formats">支持格式：TTF、OTF、WOFF、WOFF2、EOT</p>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept=".ttf,.otf,.woff,.woff2,.eot" style="display: none;">
+                </div>
+            </section>
+
+            <!-- 转换设置 -->
+            <section class="conversion-settings">
+                <div class="format-selector">
+                    <label for="targetFormat">目标格式：</label>
+                    <select id="targetFormat">
+                        <option value="woff2">WOFF2 (推荐)</option>
+                        <option value="woff">WOFF</option>
+                        <option value="ttf">TTF</option>
+                        <option value="otf">OTF</option>
+                        <option value="eot">EOT (仅兼容旧版IE)</option>
+                    </select>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="startConvert" class="btn btn-primary" disabled>开始转换</button>
+                    <button id="downloadAll" class="btn btn-secondary" disabled>全部下载 ZIP</button>
+                    <button id="clearList" class="btn btn-outline">清空列表</button>
+                </div>
+            </section>
+
+            <!-- 文件列表 -->
+            <section class="file-list-section">
+                <h3>文件列表</h3>
+                <div class="progress-bar" id="overallProgress" style="display: none;">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <span class="progress-text" id="progressText">0 / 0</span>
+                </div>
+                <ul id="fileList" class="file-list"></ul>
+            </section>
+
+            <!-- CSS 片段生成 -->
+            <section class="css-output-section">
+                <h3>@font-face CSS 片段</h3>
+                <div class="css-controls">
+                    <label for="fontFamily">字体名称：</label>
+                    <input type="text" id="fontFamily" placeholder="YourFont" value="YourFont">
+                    <button id="generateCSS" class="btn btn-small">生成CSS</button>
+                </div>
+                <textarea id="cssOutput" readonly placeholder="选择目标格式并生成CSS片段..."></textarea>
+                <button id="copyCSS" class="btn btn-small">复制CSS</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 字体格式转换器 - 本地处理，保护您的隐私</p>
+        </footer>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 加载库文件 -->
+    <script src="libs/fonteditor-core.min.js"></script>
+    <script src="libs/jszip.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
